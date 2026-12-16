@@ -4,8 +4,13 @@ Input : data/raw/survey_raw_google_forms.csv  (Russian headers, git-ignored)
 Output: data/survey/survey_clean.csv          (English schema, no timestamps)
 
 Steps: keep only respondents who gave consent, drop the timestamp, assign
-anonymous identifiers S01..Snn, translate categorical answers, and split the
+anonymous identifiers, translate categorical answers, and split the
 multi-select barrier question into a ';'-separated list of canonical labels.
+
+The first BASE_RECORDS records (S01..S17) of the published file are kept
+unchanged. The records of the raw export are appended after them with the
+identifiers S18, S19, ... The script can be re-run safely: it always starts
+again from the first BASE_RECORDS records.
 """
 
 from pathlib import Path
@@ -15,6 +20,9 @@ import pandas as pd
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RAW_FILE = PROJECT_ROOT / "data" / "raw" / "survey_raw_google_forms.csv"
 OUT_FILE = PROJECT_ROOT / "data" / "survey" / "survey_clean.csv"
+
+# Records S01..S17 that were already published and must stay as they are.
+BASE_RECORDS = 17
 
 # Header fragments (Russian) -> English column names.
 HEADER_KEYS = {
@@ -35,8 +43,13 @@ HEADER_KEYS = {
 }
 
 YES_NO = {"Да": "yes", "Нет": "no"}
+STUDY_STATUS = {
+    "Магистратура": "master",
+    "Выпускник (до 1 года)": "graduate",
+}
 TRACK = {
     "Другое IT-направление": "Other IT",
+    "Тестирование (QA)": "QA / Testing",
     "Кибербезопасность": "Cybersecurity",
     "Данные / ИИ": "Data / AI",
     "Сети и инфраструктура": "Networks and infrastructure",
@@ -46,6 +59,7 @@ WORKING = {
     "Нет, но ищу": "no_searching",
     "Нет, не ищу": "no_not_searching",
     "Да, частичная занятость / стажировка": "yes_part_time_or_internship",
+    "Да, полный день": "yes_full_time",
 }
 BARRIERS = {
     "Нет профессионального опыта": "No professional experience",
@@ -55,6 +69,7 @@ BARRIERS = {
     "Нет ответа от работодателей": "No response from employers",
     "Мало подходящих вакансий": "Few suitable vacancies",
     "Языковой барьер": "Language barrier",
+    "Другое": "Other",
 }
 
 
@@ -78,6 +93,18 @@ def translate(series: pd.Series, mapping: dict, name: str) -> pd.Series:
     return series.str.strip().map(mapping)
 
 
+def parse_study_year(series: pd.Series) -> pd.Series:
+    """Course 1-4 -> '1'..'4'; master's students and graduates -> labels."""
+    text = series.str.strip()
+    year = text.str.extract(r"(\d)\s*курс")[0]
+    status = text.map(STUDY_STATUS)
+    result = year.fillna(status)
+    unknown = set(text[result.isna()])
+    if unknown:
+        raise ValueError(f"Unknown values in 'study_year': {sorted(unknown)}")
+    return result
+
+
 def main() -> None:
     raw = pd.read_csv(RAW_FILE)
     data = rename_columns(raw)
@@ -85,9 +112,7 @@ def main() -> None:
     consented = data["consent"].str.startswith("Да")
     data = data.loc[consented].drop(columns="consent").reset_index(drop=True)
 
-    data["study_year"] = (
-        data["study_year"].str.extract(r"(\d)")[0].astype(int)
-    )
+    data["study_year"] = parse_study_year(data["study_year"])
     data["track"] = translate(data["track"], TRACK, "track")
     for column in ("professional_experience", "internship"):
         data[column] = translate(data[column], YES_NO, column)
@@ -108,13 +133,28 @@ def main() -> None:
     for column in numeric:
         data[column] = pd.to_numeric(data[column], errors="raise")
 
-    data.insert(0, "student_id", [f"S{i + 1:02d}" for i in range(len(data))])
+    first_new = BASE_RECORDS + 1
+    data.insert(
+        0, "student_id",
+        [f"S{first_new + i:02d}" for i in range(len(data))],
+    )
+
+    # Keep the already published records and append the new ones.
+    base = pd.read_csv(OUT_FILE, dtype=str).head(BASE_RECORDS)
+    if len(base) != BASE_RECORDS:
+        raise ValueError(
+            f"Expected {BASE_RECORDS} existing records in {OUT_FILE.name}"
+        )
+    combined = pd.concat([base, data.astype(str)], ignore_index=True)
+    if combined["student_id"].duplicated().any():
+        raise ValueError("Duplicate student identifiers after merging")
 
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    data.to_csv(OUT_FILE, index=False)
+    combined.to_csv(OUT_FILE, index=False)
 
     print("Survey preparation completed successfully.")
     print(f"Raw responses: {len(raw)}; with consent: {len(data)}")
+    print(f"Kept records: {BASE_RECORDS}; total records: {len(combined)}")
     print(f"Output saved to: {OUT_FILE.relative_to(PROJECT_ROOT)}")
 
 

@@ -16,3 +16,87 @@ S14,4,Cybersecurity,yes,8,yes,4,3,8,2,2,yes_part_time_or_internship,4,No profess
 S15,3,Data / AI,no,2,yes,3,2,5,2,0,no_searching,4,No professional experience;Few suitable vacancies;No portfolio / projects
 S16,4,Software development,yes,10,yes,3,4,5,1,1,no_searching,4,No portfolio / projects
 S17,4,Cybersecurity,no,3,yes,5,2,7,4,2,yes_part_time_or_internship,3,Insufficient communication skills;Few suitable vacancies;Language barrier
+S18,3,Software development,yes,5,no,3,4,8,1,0,no_searching,5,No professional experience;Insufficient technical skills
+S19,3,Networks and infrastructure,yes,10,yes,4,4,10,3,2,yes_part_time_or_internship,4,Insufficient technical skills;No portfolio / projects
+S20,2,Data / AI,yes,5,no,3,5,4,1,0,no_searching,4,No professional experience
+S21,4,Software development,yes,10,yes,4,4,16,5,3,yes_part_time_or_internship,5,No professional experience;Insufficient technical skills;No portfolio / projects
+S22,2,Cybersecurity,yes,3,yes,4,3,7,3,1,no_searching,4,No professional experience;Insufficient technical skills;Few suitable vacancies;No portfolio / projects
+S23,3,Cybersecurity,no,4,no,3,3,2,0,0,no_searching,4,No professional experience;Few suitable vacancies
+S24,master,Software development,yes,12,yes,5,4,20,5,3,yes_full_time,4,Insufficient technical skills;Few suitable vacancies;No portfolio / projects
+S25,4,QA / Testing,yes,5,yes,3,4,6,4,3,yes_part_time_or_internship,3,No professional experience;Insufficient technical skills;No response from employers
+S26,3,Cybersecurity,yes,7,no,4,5,8,2,0,no_searching,5,No professional experience;Insufficient technical skills
+S27,3,Software development,no,8,no,3,4,1,0,0,no_not_searching,5,No professional experience;Insufficient technical skills;No response from employers
+S28,1,Other IT,no,2,no,2,4,3,1,0,no_not_searching,5,No professional experience;Insufficient technical skills;No portfolio / projects
+S29,graduate,Other IT,yes,20,yes,5,5,25,8,5,yes_full_time,4,No professional experience
+S30,3,Cybersecurity,no,7,yes,3,4,3,3,1,yes_part_time_or_internship,4,Insufficient technical skills;Few suitable vacancies;No portfolio / projects
+S31,2,Data / AI,no,5,no,3,4,5,0,0,no_searching,5,No professional experience;Insufficient technical skills
+S32,2,Cybersecurity,no,3,no,3,3,1,0,0,no_not_searching,5,No professional experience;Insufficient technical skills;Few suitable vacancies;No response from employers;No portfolio / projects
+S33,4,Software development,yes,20,yes,4,4,10,5,4,yes_part_time_or_internship,4,Insufficient technical skills
+S34,4,Networks and infrastructure,yes,8,yes,4,5,13,6,4,yes_part_time_or_internship,4,Insufficient technical skills;No portfolio / projects
+S35,3,Other IT,no,7,no,4,3,5,1,0,no_searching,5,No professional experience;Insufficient technical skills;Insufficient communication skills
+S36,3,Cybersecurity,yes,6,yes,4,4,7,2,1,yes_part_time_or_internship,4,No professional experience;No response from employers
+S37,3,Software development,no,3,no,4,5,13,2,0,no_searching,4,No professional experience;No response from employers
+S38,graduate,Cybersecurity,yes,10,yes,5,5,5,5,4,yes_full_time,3,No professional experience;No portfolio / projects
+S39,4,Data / AI,no,5,yes,3,4,30,6,2,yes_part_time_or_internship,3,No professional experience;Insufficient technical skills;Insufficient communication skills
+S40,1,Data / AI,no,2,no,3,2,0,0,0,no_not_searching,3,No professional experience
+S41,4,Other IT,yes,7,no,3,3,3,1,0,no_searching,4,No professional experience
+S42,4,Data / AI,yes,5,no,4,5,18,5,1,yes_part_time_or_internship,4,No professional experience;Insufficient technical skills;Insufficient communication skills
+S43,4,Software development,yes,3,yes,5,4,50,21,7,yes_part_time_or_internship,4,No response from employers
+S44,2,Cybersecurity,no,1,no,3,3,1,1,0,no_searching,5,No professional experience;Insufficient technical skills;Few suitable vacancies;No portfolio / projects
+S45,master,Software development,yes,10,no,4,3,35,10,2,yes_part_time_or_internship,3,No professional experience
+S46,1,Other IT,no,3,no,2,3,0,0,0,no_not_searching,3,No professional experience;Insufficient technical skills;No response from employers
+S47,graduate,Data / AI,no,6,no,4,5,10,2,0,no_searching,5,No professional experience
+S48,3,Cybersecurity,yes,14,yes,4,4,7,7,3,yes_part_time_or_internship,3,Insufficient technical skills
+S49,4,Other IT,yes,3,no,4,4,30,8,1,yes_part_time_or_internship,3,No professional experience
+S50,4,Cybersecurity,no,5,no,3,3,5,1,0,no_searching,4,No professional experience;Insufficient technical skills
+S51,3,Software development,yes,6,yes,4,2,30,11,4,yes_part_time_or_internship,3,Insufficient technical skills;No response from employers
+S52,4,Other IT,yes,7,yes,3,4,19,7,3,yes_part_time_or_internship,3,No professional experience;Few suitable vacancies
+S53,master,Networks and infrastructure,yes,8,no,4,5,41,12,2,yes_part_time_or_internship,4,No response from employers
+S54,master,Data / AI,yes,7,no,4,3,20,6,1,no_searching,4,No response from employers;No portfolio / projects
+S55,2,Other IT,no,2,no,3,4,9,0,0,no_not_searching,5,No professional experience;No portfolio / projects
+S56,2,Software development,yes,4,no,3,3,10,4,0,no_searching,4,No professional experience;Insufficient technical skills
+S57,3,Data / AI,yes,5,no,3,4,26,10,3,yes_part_time_or_internship,3,No response from employers
+S58,3,Software development,yes,5,no,4,3,3,0,0,no_searching,4,No professional experience;Insufficient technical skills
+S59,3,Software development,yes,5,no,4,3,15,2,1,no_searching,4,Insufficient technical skills;No response from employers
+S60,3,Software development,yes,6,yes,4,4,24,13,5,yes_part_time_or_internship,3,No professional experience
+S61,2,Other IT,no,6,yes,3,2,4,2,0,no_searching,5,No professional experience;Insufficient technical skills;No portfolio / projects
+S62,1,Cybersecurity,no,2,no,2,4,0,0,0,no_not_searching,4,No professional experience;Insufficient technical skills;No response from employers
+S63,3,Cybersecurity,yes,6,yes,4,5,13,5,2,yes_part_time_or_internship,3,No response from employers
+S64,3,Networks and infrastructure,no,5,yes,3,5,4,4,3,yes_part_time_or_internship,3,No professional experience;Insufficient technical skills
+S65,3,Software development,no,4,no,3,4,27,4,2,yes_part_time_or_internship,3,No professional experience;No portfolio / projects
+S66,3,Other IT,no,5,no,4,4,29,6,0,no_searching,5,No professional experience
+S67,3,Other IT,no,4,no,4,5,23,6,1,no_searching,5,No professional experience
+S68,4,Software development,yes,6,yes,3,4,25,11,4,yes_part_time_or_internship,4,No professional experience;Insufficient technical skills
+S69,4,Data / AI,yes,8,yes,4,3,20,6,1,yes_part_time_or_internship,3,No professional experience;No response from employers
+S70,4,Cybersecurity,yes,7,yes,5,3,4,4,3,yes_part_time_or_internship,3,No professional experience;Few suitable vacancies
+S71,4,Data / AI,no,3,yes,4,4,26,5,1,no_searching,4,No portfolio / projects
+S72,2,Other IT,no,2,no,2,4,0,0,0,no_not_searching,5,No professional experience;Insufficient technical skills;No portfolio / projects
+S73,master,Software development,yes,5,yes,4,4,17,3,0,no_searching,5,No professional experience;Few suitable vacancies;No portfolio / projects
+S74,master,Data / AI,yes,5,yes,3,5,23,7,1,yes_part_time_or_internship,4,No response from employers
+S75,master,Cybersecurity,no,4,yes,4,4,18,5,2,yes_part_time_or_internship,3,No portfolio / projects
+S76,4,Software development,yes,6,yes,5,4,18,5,4,yes_part_time_or_internship,4,No portfolio / projects
+S77,master,Other IT,yes,5,yes,4,5,24,5,2,yes_full_time,4,Insufficient technical skills
+S78,2,Cybersecurity,no,2,no,2,4,1,0,0,no_not_searching,4,No professional experience;No portfolio / projects
+S79,3,Networks and infrastructure,no,9,yes,4,2,7,4,4,yes_part_time_or_internship,3,Insufficient technical skills;Few suitable vacancies
+S80,1,Data / AI,no,2,no,2,5,1,1,0,no_not_searching,5,Insufficient technical skills;No portfolio / projects
+S81,3,Cybersecurity,no,7,yes,3,4,4,4,2,yes_part_time_or_internship,3,Few suitable vacancies
+S82,3,Other IT,no,6,no,4,2,0,0,0,no_searching,5,Insufficient technical skills;No response from employers
+S83,3,Cybersecurity,yes,5,yes,2,2,5,4,3,yes_part_time_or_internship,3,Insufficient technical skills;No portfolio / projects
+S84,2,Cybersecurity,no,3,yes,3,3,2,2,0,no_searching,4,No professional experience;Insufficient technical skills
+S85,4,Other IT,no,5,no,3,5,50,0,0,no_searching,4,No professional experience;Insufficient technical skills;Few suitable vacancies;No response from employers;No portfolio / projects
+S86,3,Cybersecurity,no,6,yes,3,1,4,4,0,no_searching,4,No professional experience;Insufficient technical skills
+S87,3,Other IT,no,5,yes,3,4,7,5,2,yes_part_time_or_internship,3,No professional experience;Insufficient technical skills;Few suitable vacancies
+S88,1,Networks and infrastructure,no,1,no,2,3,0,0,0,no_not_searching,4,No professional experience;Insufficient technical skills
+S89,2,Other IT,no,4,no,3,1,1,0,0,no_not_searching,4,No professional experience;Insufficient technical skills;No portfolio / projects
+S90,graduate,Software development,yes,12,yes,4,3,3,3,2,yes_full_time,3,Insufficient communication skills;Few suitable vacancies
+S91,2,Other IT,no,5,no,3,3,3,1,0,no_searching,5,No professional experience;Insufficient technical skills
+S92,4,Cybersecurity,yes,15,yes,5,4,4,4,3,yes_part_time_or_internship,2,Few suitable vacancies
+S93,3,Software development,yes,6,no,3,4,30,11,0,no_searching,5,Other
+S94,3,Data / AI,yes,7,yes,4,2,16,5,2,yes_part_time_or_internship,4,Other
+S95,4,Other IT,no,6,no,3,2,12,4,0,no_searching,5,No professional experience
+S96,4,Other IT,yes,7,no,4,3,35,16,3,yes_part_time_or_internship,4,Insufficient technical skills;No response from employers
+S97,4,Other IT,yes,5,yes,4,4,25,8,3,yes_part_time_or_internship,4,Other
+S98,graduate,Other IT,no,6,no,4,4,22,3,0,no_searching,5,No professional experience
+S99,graduate,Other IT,no,6,yes,3,4,40,8,1,no_searching,5,No professional experience
+S100,graduate,Data / AI,yes,7,yes,4,5,32,12,4,yes_full_time,4,No professional experience;No response from employers
+S101,3,Data / AI,yes,8,yes,4,3,12,4,3,yes_part_time_or_internship,3,Insufficient technical skills;No response from employers;No portfolio / projects

@@ -69,7 +69,7 @@ The current implementation provides several basic protections:
 - Package versions are pinned in `requirements.txt`.
 - `.gitignore` excludes virtual environments, caches, notebook checkpoints, logs, secrets files (`.env`), and `data/raw/`.
 - The project uses Git for version control and change tracking.
-- The published dataset is de-identified (no names, e-mails, institutions or timestamps); the raw export stays in git-ignored `data/raw/`. Re-identification from rare attribute combinations remains possible with n = 17.
+- The published dataset is de-identified (no names, e-mails, institutions or timestamps); the raw export stays in git-ignored `data/raw/`. Re-identification from rare attribute combinations remains possible, in particular for rare combinations such as the single QA / Testing respondent.
 
 These controls improve input validation and reduce some risks, but they do not replace a full security audit.
 

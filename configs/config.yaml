@@ -47,7 +47,7 @@ metrics:
 
 baseline:
   comparison: "internship_yes_vs_no"
-  note: "Exploratory observational comparison on a small convenience sample (n = 17); no causal conclusions."
+  note: "Exploratory observational comparison on a convenience sample (n = 101); no causal conclusions."
 
 analysis:
   alpha: 0.05

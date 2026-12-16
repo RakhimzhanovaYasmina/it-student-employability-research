@@ -1,97 +1,97 @@
 {
   "leave_one_out_spearman": {
     "technical_skills": {
-      "min": 0.3674842076295835,
-      "max": 0.739015302291689,
+      "min": 0.08926973481495362,
+      "max": 0.15331270836776853,
       "sign_changes": 0
     },
     "communication_skills": {
-      "min": -0.6331341845971686,
-      "max": -0.21318736920460632,
+      "min": -0.14976705320728975,
+      "max": -0.08758118836799336,
       "sign_changes": 0
     }
   },
-  "n_respondents": 17,
-  "n_applicants": 11,
+  "n_respondents": 101,
+  "n_applicants": 89,
   "difficulty_median": 4.0,
-  "difficulty_mean": 3.823529411764706,
-  "difficulty_ge4_share": 0.5882352941176471,
-  "working_in_it_n": 5,
+  "difficulty_mean": 3.9405940594059405,
+  "difficulty_ge4_share": 0.6831683168316832,
+  "working_in_it_n": 47,
   "pooled": {
     "internship": {
-      "n_students": 7,
-      "applications": 48,
-      "interviews": 17,
-      "offers": 10,
-      "interview_rate": 0.3541666666666667,
+      "n_students": 49,
+      "applications": 687,
+      "interviews": 260,
+      "offers": 117,
+      "interview_rate": 0.3784570596797671,
       "interview_rate_wilson": [
-        0.23433457112685735,
-        0.4956120354593591
+        0.34295976372367865,
+        0.41530609635191607
       ],
-      "offer_rate": 0.20833333333333334,
+      "offer_rate": 0.1703056768558952,
       "offer_rate_wilson": [
-        0.11730147795889813,
-        0.3425917352135348
+        0.1440480154308844,
+        0.20023003615141755
       ],
-      "mean_student_rate_interview": 0.3363945578231292,
-      "median_student_rate_interview": 0.2666666666666666,
+      "mean_student_rate_interview": 0.49927928841631614,
+      "median_student_rate_interview": 0.3846153846153846,
       "iqr_interview": [
-        0.225,
-        0.4857142857142857
+        0.2857142857142857,
+        0.6666666666666666
       ],
-      "mean_student_rate_offer": 0.195578231292517,
-      "median_student_rate_offer": 0.2,
-      "students_with_offer": 5
+      "mean_student_rate_offer": 0.24998671812628287,
+      "median_student_rate_offer": 0.16,
+      "students_with_offer": 43
     },
     "no_internship": {
-      "n_students": 4,
-      "applications": 17,
-      "interviews": 3,
-      "offers": 2,
-      "interview_rate": 0.17647058823529413,
+      "n_students": 40,
+      "applications": 527,
+      "interviews": 125,
+      "offers": 19,
+      "interview_rate": 0.23719165085388993,
       "interview_rate_wilson": [
-        0.0619101371254899,
-        0.41029929017375777
+        0.2028583946483379,
+        0.27532869543653865
       ],
-      "offer_rate": 0.11764705882352941,
+      "offer_rate": 0.036053130929791274,
       "offer_rate_wilson": [
-        0.03287908001292092,
-        0.3433684249770991
+        0.02320026440103354,
+        0.05562098849248499
       ],
-      "mean_student_rate_interview": 0.14583333333333331,
-      "median_student_rate_interview": 0.125,
+      "mean_student_rate_interview": 0.23030976551780932,
+      "median_student_rate_interview": 0.22844827586206895,
       "iqr_interview": [
         0.0,
-        0.2708333333333333
+        0.3333333333333333
       ],
-      "mean_student_rate_offer": 0.11458333333333333,
-      "median_student_rate_offer": 0.0625,
-      "students_with_offer": 2
+      "mean_student_rate_offer": 0.0272115867469791,
+      "median_student_rate_offer": 0.0,
+      "students_with_offer": 12
     },
     "all_applicants": {
-      "n_students": 11,
-      "applications": 65,
-      "interviews": 20,
-      "offers": 12,
-      "interview_rate": 0.3076923076923077,
+      "n_students": 89,
+      "applications": 1214,
+      "interviews": 385,
+      "offers": 136,
+      "interview_rate": 0.3171334431630972,
       "interview_rate_wilson": [
-        0.20886876704271462,
-        0.4279787205229433
+        0.2915672874505962,
+        0.3438532795591038
       ],
-      "offer_rate": 0.18461538461538463,
+      "offer_rate": 0.11202635914332784,
       "offer_rate_wilson": [
-        0.10888765378062985,
-        0.29554222582704914
+        0.0954937998289831,
+        0.13100659234024484
       ],
-      "mean_student_rate_interview": 0.2670995670995671,
-      "median_student_rate_interview": 0.25,
+      "mean_student_rate_interview": 0.37839410958552666,
+      "median_student_rate_interview": 0.3043478260869565,
       "iqr_interview": [
-        0.1,
-        0.3666666666666667
+        0.2,
+        0.4571428571428571
       ],
-      "mean_student_rate_offer": 0.1661255411255411,
-      "median_student_rate_offer": 0.1333333333333333,
-      "students_with_offer": 7
+      "mean_student_rate_offer": 0.14986306357378676,
+      "median_student_rate_offer": 0.0666666666666666,
+      "students_with_offer": 55
     }
   },
   "random_seed": 42,
