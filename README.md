@@ -12,7 +12,7 @@ The repository provides a reproducible data-analysis workflow, including data va
 
 **Data status:** The analysis uses real responses from an anonymous Google Forms survey of IT students (101 respondents, 89 of whom had sent at least one application). The sample is a small convenience sample, so all results are exploratory and cannot be generalized to the student population. The earlier synthetic demonstration data were removed.
 
-A 4-page IEEE-format paper based on these results is in [`paper/`](paper/) (`main.tex`, `references.bib`, compiled `main.pdf`).
+A 4-page IEEE-format paper based on these results is in [`paper/`](paper/) (`main.tex`, `references.bib`, compiled `main.pdf`, and figures). The PDF can also be rebuilt from the LaTeX sources (see Section 10).
 
 ## 2. Research Questions
 
@@ -25,10 +25,10 @@ A 4-page IEEE-format paper based on these results is in [`paper/`](paper/) (`mai
 The following hypotheses are based on the earlier project work:
 
 - **H1:** Lack of professional experience is associated with greater difficulty finding a first job.
-- **H2:** Students with practical experience from academic projects or internships have better employment prospects.
-- **H3:** Higher technical and communication skills are associated with better employment prospects.
+- **H2:** Applicants with internship experience have a higher interview-invitation rate than applicants without one.
+- **H3:** Higher self-rated technical skills are positively associated with the interview-invitation rate.
 
-The corresponding null hypotheses state that there is no association between the respective factors and employment-related outcomes.
+H1-H3 form the Holm-corrected primary family. Associations of projects and communication skills, of offer rates, and of current IT work are examined as exploratory tests (E1-E6, Section 6.3). The corresponding null hypotheses state that there is no association between the respective factors and the outcomes.
 
 The hypotheses are tested exploratorily on the survey data (Section 6). With n = 101 two of the three primary tests (H1 and H2) remain significant after Holm correction, while H3 is not supported (Section 6.3). All results are associations in a convenience sample, not causal effects.
 
@@ -55,18 +55,17 @@ Rates are undefined for the 12 respondents with zero applications; they are excl
 
 The analysis workflow consists of the following stages:
 
-1. Load the sample dataset.
+1. Load the de-identified survey dataset.
 2. Validate required columns and record identifiers.
-3. Check numeric values and consistency between applications, interview invitations, and job offers; exclude invalid records.
-4. Calculate interview invitation and job offer rates.
+3. Check numeric values and consistency between applications, interview invitations, and job offers (guardrails); exclude invalid records.
+4. Calculate per-student interview invitation and job offer rates for applicants only (rate = count / applications; undefined when applications = 0).
 5. Calculate descriptive statistics: mean, median, percentiles (p95, p99), and standard deviation.
 6. Estimate bootstrap 95% confidence intervals for mean rates (5000 resamples).
-7. Generate visualizations and export them in PNG (300 DPI) and PDF formats.
-8. Save statistical summaries and data-quality results for reproducibility.
+7. Run the inferential tests (Section 6.3) and compare internship vs. no-internship applicants.
+8. Generate visualizations and export them in PNG (300 DPI) and PDF formats.
+9. Save statistical summaries and data-quality results for reproducibility.
 
 The bootstrap uses a fixed random seed (`42`) to make the calculations reproducible.
-
-**Warm-up filtering.** The dataset consists of per-student survey-style counts, not timed benchmark runs, so there is no warm-up phase to discard. Data-quality guardrails (missing values, negative counts, invitations or offers exceeding applications) take the place of the warm-up filter.
 
 Inferential steps (`src/inferential_analysis.py`): Mann-Whitney tests (exact permutation p-values with mid-ranks for small groups, tie-corrected asymptotic p-values for large groups such as the present ones), Cliff's delta, Spearman correlation, Wilson intervals for pooled rates, bootstrap CI for the group difference, Fisher's exact test, leave-one-out sensitivity, and Holm correction for the three primary tests (H1-H3). All other tests are exploratory and unadjusted.
 
@@ -91,7 +90,7 @@ Sample composition (n = 101): course 3 (40), course 4 (26), course 2 (14), maste
 
 | Indicator | No internship (40 applicants) | Internship (49 applicants) |
 |---|---:|---:|
-| Pooled interview rate (Wilson 95% CI) | 23.7% (20.3-27.5) | 37.9% (34.3-41.5) |
+| Pooled interview rate (Wilson 95% CI) | 23.7% (20.3-27.5) | 37.8% (34.3-41.5) |
 | Median student rate [IQR] | 22.8% [0.0-33.3] | 38.5% [28.6-66.7] |
 | Pooled offer rate | 3.6% (2.3-5.6) | 17.0% (14.4-20.0) |
 | Applicants with at least one offer | 12 / 40 | 43 / 49 |
@@ -142,8 +141,9 @@ The baseline is the group without internship experience. A future evaluation sho
 ├── configs/
 │   └── config.yaml
 ├── data/
+│   ├── raw/                  (not published, excluded via .gitignore)
 │   ├── survey/
-│   │   └── survey_clean.csv 
+│   │   └── survey_clean.csv
 │   └── processed/
 │       └── metrics_summary.csv
 ├── docs/
@@ -158,20 +158,22 @@ The baseline is the group without internship experience. A future evaluation sho
 │   └── README.md
 ├── reports/
 │   └── figures/
-│       ├── fig1_internship_comparison.png
-│       ├── fig1_internship_comparison.pdf
-│       ├── fig2_rate_distributions.png
-│       └── fig2_rate_distributions.pdf
+│       ├── fig1_internship_comparison.{png,pdf}
+│       └── fig2_rate_distributions.{png,pdf}
 ├── results/
 │   ├── analysis_summary.json
+│   ├── inferential_summary.json
 │   ├── statistical_summary.csv
-│   └── data_quality_summary.csv
+│   ├── data_quality_summary.csv
+│   ├── tests_summary.csv
+│   ├── barriers_summary.csv
+│   └── sample_description.csv
 ├── src/
 │   ├── prepare_survey.py
-│   ├── inferential_analysis.py
-│   ├── benchmark.py
 │   ├── process_data.py
 │   ├── statistical_analysis.py
+│   ├── benchmark.py
+│   ├── inferential_analysis.py
 │   └── visualize.py
 ├── .gitignore
 ├── .python-version
@@ -182,32 +184,53 @@ The baseline is the group without internship experience. A future evaluation sho
 
 ## 10. Reproducibility
 
-The repository includes source scripts, the de-identified survey dataset, a configuration file, a Jupyter Notebook, and generated analysis outputs. All random steps use seed `42`.
+The repository includes source scripts, the de-identified survey dataset, a configuration file, a Jupyter notebook, and generated analysis outputs. All random steps use seed `42`. The workflow is reproducible **from the de-identified file `data/survey/survey_clean.csv` onward**; the raw Google Forms export (Russian headers, timestamps) and the questionnaire are not released for privacy reasons.
 
-Run everything from the repository root. Install the pinned dependencies:
+The study uses descriptive and inferential statistics only, so there are no trained models: no pretrained weights are required. Logs of all computed metrics are stored in `results/`. The pipeline is lightweight and runs on a laptop in well under a minute. The authors' Python version is pinned in `.python-version` (3.14.3); the pipeline was also verified on Python 3.12.
+
+### Quick start
+
+Run everything from the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
-```
 
-Run the pipeline in this order:
-
-```bash
-python src/prepare_survey.py        # data/raw -> data/survey (needs the raw export; keeps S01-S17, appends the rest)
 python src/process_data.py          # data/survey -> data/processed
-python src/statistical_analysis.py  # statistics and data-quality summaries -> results/
+python src/statistical_analysis.py  # descriptive statistics, bootstrap CIs, data quality -> results/
 python src/benchmark.py             # internship comparison -> results/analysis_summary.json
-python src/inferential_analysis.py  # tests, barriers -> results/
+python src/inferential_analysis.py  # hypothesis tests, barriers -> results/
 python src/visualize.py             # figures -> reports/figures/, paper/figures/
 ```
 
-Open the notebook and run it with **Kernel → Restart & Run All**:
+`src/prepare_survey.py` (raw export -> `data/survey/survey_clean.csv`) is an optional first step and works only for the authors who hold `data/raw/survey_raw_google_forms.csv`; it is not needed to reproduce the results.
+
+Notebook alternative (use **Kernel -> Restart & Run All**):
 
 ```bash
 jupyter notebook notebooks/01_data_analysis.ipynb
 ```
 
-Compile the paper (Overleaf or `cd paper && latexmk -pdf main.tex`). The current output files are retained in the repository to support inspection and reproducibility.
+### Where the paper's numbers come from
+
+| Paper element | Output file |
+|---|---|
+| Sample description, 101 / 89 respondents | `results/sample_description.csv` |
+| Barriers (Fig. 2c), difficulty statistics | `results/barriers_summary.csv`, `results/inferential_summary.json` |
+| Table I (pooled rates, Wilson CIs, medians, mean difference) | `results/inferential_summary.json`, `results/analysis_summary.json` |
+| Table II (H1-H3, E1-E6, Holm p-values) | `results/tests_summary.csv` |
+| Descriptive statistics, bootstrap CIs for mean rates | `results/statistical_summary.csv` |
+| Data-quality checks | `results/data_quality_summary.csv` |
+| Fig. 2 | `paper/figures/fig_results.{png,pdf}` |
+
+### Paper
+
+The camera-ready paper is `paper/main.pdf`. To rebuild it from the sources:
+
+```bash
+cd paper && latexmk -pdf main.tex
+```
+
+The command requires a LaTeX distribution with the `IEEEtran` class (or use Overleaf). The current output files are retained in the repository to support inspection; after re-running the pipeline, compare regenerated files with the committed ones.
 
 ## 11. Limitations and Next Steps
 
