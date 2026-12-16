@@ -6,7 +6,7 @@ This document formalizes the research pipeline that analyzes factors associated 
 
 The model describes a local, script-based data-analysis pipeline. It is not a deployed online application. The threat model for the same components is in [`security_analysis.md`](security_analysis.md).
 
-**Data limitation:** the current dataset (`data/survey/survey_clean.csv`) holds 17 real, de-identified survey responses (convenience sample). Metrics are exploratory.
+**Data limitation:** the current dataset (`data/survey/survey_clean.csv`) holds 101 real, de-identified survey responses (convenience sample). Metrics are exploratory.
 
 ## 2. C4 container diagram
 
@@ -96,7 +96,7 @@ All stochastic steps use seed 42.
 
 ## 7. Limitations
 
-- Small sample (n = 17; 11 applicants): percentiles (especially p99) and confidence intervals are imprecise. Inferential tests are in `src/inferential_analysis.py`.
+- Convenience sample (n = 101; 89 applicants): percentiles (especially p99) are imprecise and the results cannot be generalised. Inferential tests are in `src/inferential_analysis.py`.
 - The analysis is descriptive and exploratory; the internship comparison does not establish causation.
 - The current data are survey-style counts, not timed measurements, so the warm-up/benchmark split used in latency studies does not apply to this dataset.
 - Results cannot be generalized to the IT student population.

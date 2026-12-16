@@ -10,7 +10,7 @@ The research focuses on the role of professional experience, academic projects, 
 
 The repository provides a reproducible data-analysis workflow, including data validation, descriptive statistics, data-quality checks, a domain model, and scientific visualizations.
 
-**Data status:** The analysis uses real responses from an anonymous Google Forms survey of IT students (17 respondents, 11 of whom had sent at least one application). The sample is a small convenience sample, so all results are exploratory and cannot be generalized to the student population. The earlier synthetic demonstration data were removed.
+**Data status:** The analysis uses real responses from an anonymous Google Forms survey of IT students (101 respondents, 89 of whom had sent at least one application). The sample is a small convenience sample, so all results are exploratory and cannot be generalized to the student population. The earlier synthetic demonstration data were removed.
 
 A 4-page IEEE-format paper based on these results is in [`paper/`](paper/) (`main.tex`, `references.bib`, compiled `main.pdf`).
 
@@ -30,26 +30,26 @@ The following hypotheses are based on the earlier project work:
 
 The corresponding null hypotheses state that there is no association between the respective factors and employment-related outcomes.
 
-The hypotheses are tested exploratorily on the survey data (Section 6). With n = 17 none of the three primary tests is significant after Holm correction, so the data neither confirm nor reject H1-H3.
+The hypotheses are tested exploratorily on the survey data (Section 6). With n = 101 two of the three primary tests (H1 and H2) remain significant after Holm correction, while H3 is not supported (Section 6.3). All results are associations in a convenience sample, not causal effects.
 
 ## 4. Dataset and Variables
 
-The raw Google Forms export (Russian headers, with timestamps) is stored in `data/raw/` and is excluded from Git. `src/prepare_survey.py` converts it into the de-identified analysis file `data/survey/survey_clean.csv` (consent required, timestamps removed, identifiers S01-S17, answers translated to English).
+The raw Google Forms export (Russian headers, with timestamps) is stored in `data/raw/` and is excluded from Git. `src/prepare_survey.py` converts it into the de-identified analysis file `data/survey/survey_clean.csv` (consent required, timestamps removed, identifiers S01-S101, answers translated to English). The file holds 101 records: the first 17 (S01-S17) are kept unchanged and the remaining 84 (S18-S101) are appended to them.
 
 | Variable | Description |
 |---|---|
 | `student_id` | Anonymous code |
-| `study_year`, `track` | Study year (2-4) and main track |
+| `study_year`, `track` | Study stage (`1`-`4` = course, `master`, `graduate` = graduate within one year) and main track (incl. QA / Testing) |
 | `professional_experience` | Professional IT experience (yes/no) |
 | `academic_projects` | Number of study or personal projects |
 | `internship` | Internship in an IT company (yes/no) |
 | `technical_skills`, `communication_skills` | Self-rated skills, 1-5 |
 | `applications_sent`, `interview_invitations`, `job_offers` | Job-search funnel counts |
-| `working_in_it` | Currently working in IT (part-time or internship) / searching / not searching |
+| `working_in_it` | Currently working in IT (part-time or internship / full time) / searching / not searching |
 | `perceived_difficulty` | Perceived difficulty of a first IT job without experience, 1-5 |
 | `barriers` | Perceived barriers (multi-select, `;`-separated) |
 
-Rates are undefined for the 6 respondents with zero applications; they are excluded from rate statistics (not set to zero) and kept in the perception analyses.
+Rates are undefined for the 12 respondents with zero applications; they are excluded from rate statistics (not set to zero) and kept in the perception analyses.
 
 ## 5. Methodology
 
@@ -68,47 +68,50 @@ The bootstrap uses a fixed random seed (`42`) to make the calculations reproduci
 
 **Warm-up filtering.** The dataset consists of per-student survey-style counts, not timed benchmark runs, so there is no warm-up phase to discard. Data-quality guardrails (missing values, negative counts, invitations or offers exceeding applications) take the place of the warm-up filter.
 
-Inferential steps (`src/inferential_analysis.py`): exact Mann-Whitney tests (permutation p-values with mid-ranks), Cliff's delta, Spearman correlation, Wilson intervals for pooled rates, bootstrap CI for the group difference, Fisher's exact test, leave-one-out sensitivity, and Holm correction for the three primary tests (H1-H3). All other tests are exploratory and unadjusted.
+Inferential steps (`src/inferential_analysis.py`): Mann-Whitney tests (exact permutation p-values with mid-ranks for small groups, tie-corrected asymptotic p-values for large groups such as the present ones), Cliff's delta, Spearman correlation, Wilson intervals for pooled rates, bootstrap CI for the group difference, Fisher's exact test, leave-one-out sensitivity, and Holm correction for the three primary tests (H1-H3). All other tests are exploratory and unadjusted.
 
-With n = 17 (11 applicants) percentiles and intervals are imprecise; p95 and p99 are shown for completeness only.
+With n = 101 (89 applicants) the intervals are much narrower than for a small sample, but the sample is still a convenience sample; p95 and p99 are shown for completeness only.
 
 ## 6. Results & Discussion
 
 All numbers come from `results/` and are reproducible with the pipeline in Section 10.
 
-### 6.1 Descriptive statistics (applicants only, n = 11)
+### 6.1 Descriptive statistics (applicants only, n = 89)
 
 | Indicator | n | Mean ± SD | Median | 95% bootstrap CI for mean |
 |---|---:|---:|---:|---:|
-| Interview invitation rate | 11 | 26.7% ± 22.2 | 25.0% | 14.3%-39.8% |
-| Job offer rate per application | 11 | 16.6% ± 16.6 | 13.3% | 7.6%-26.4% |
+| Interview invitation rate | 89 | 37.8% ± 29.8 | 30.4% | 31.8%-44.1% |
+| Job offer rate per application | 89 | 15.0% ± 20.6 | 6.7% | 10.8%-19.1% |
 
-Pooled over all applicants: 65 applications, 20 interview invitations (30.8%, Wilson 95% CI 20.9-42.8) and 12 offers (18.5%, 10.9-29.6).
+Pooled over all applicants: 1,214 applications, 385 interview invitations (31.7%, Wilson 95% CI 29.2-34.4) and 136 offers (11.2%, 9.5-13.1).
+
+Sample composition (n = 101): course 3 (40), course 4 (26), course 2 (14), master's students (8), graduates (7), course 1 (6); tracks: other IT (29), cybersecurity (26), software development (20), data / AI (18), networks and infrastructure (7), QA / testing (1). 52 respondents report professional experience and 49 an internship (35 both); 47 currently work in IT.
 
 ### 6.2 Baseline (no internship) vs. internship
 
-| Indicator | No internship (4 applicants) | Internship (7 applicants) |
+| Indicator | No internship (40 applicants) | Internship (49 applicants) |
 |---|---:|---:|
-| Pooled interview rate (Wilson 95% CI) | 17.6% (6.2-41.0) | 35.4% (23.4-49.6) |
-| Median student rate [IQR] | 12.5% [0.0-27.1] | 26.7% [22.5-48.6] |
-| Pooled offer rate | 11.8% (3.3-34.3) | 20.8% (11.7-34.3) |
-| Currently working in IT (of 10 / 7 respondents) | 1 | 4 |
+| Pooled interview rate (Wilson 95% CI) | 23.7% (20.3-27.5) | 37.9% (34.3-41.5) |
+| Median student rate [IQR] | 22.8% [0.0-33.3] | 38.5% [28.6-66.7] |
+| Pooled offer rate | 3.6% (2.3-5.6) | 17.0% (14.4-20.0) |
+| Applicants with at least one offer | 12 / 40 | 43 / 49 |
+| Currently working in IT (of 52 / 49 respondents) | 8 | 39 |
 
-Mean difference in interview rate 19.0 pp (bootstrap 95% CI -2.6 to 39.5); exact Mann-Whitney p = 0.242, Cliff's delta = 0.46.
+Mean difference in interview rate 26.9 pp (bootstrap 95% CI 16.0 to 38.0); Mann-Whitney p < 0.001, Cliff's delta = 0.58.
 
 ### 6.3 Hypothesis tests
 
 | Test | n | Effect | p | Holm p |
 |---|---:|---:|---:|---:|
-| H1: perceived difficulty, no experience vs experience | 17 | delta = 0.26 | 0.378 | 0.485 |
-| H2: interview rate, internship vs none | 11 | delta = 0.46 | 0.242 | 0.485 |
-| H3: technical skills vs interview rate | 11 | rho = 0.52 | 0.103 | 0.309 |
+| H1: perceived difficulty, no experience vs experience | 101 | delta = 0.32 | 0.003 | 0.006 |
+| H2: interview rate, internship vs none | 89 | delta = 0.58 | < 0.001 | < 0.001 |
+| H3: technical skills vs interview rate | 89 | rho = 0.12 | 0.265 | 0.265 |
 
-Full list including exploratory tests: `results/tests_summary.csv`.
+H1 and H2 are supported after Holm correction; H3 is not. Among the exploratory (unadjusted) tests, technical skills and the number of projects are positively associated with the offer rate (rho = 0.41 and 0.49), the number of projects weakly with the interview rate (rho = 0.22, p = 0.038), and internship with currently working in IT (odds ratio 21.5). Full list: `results/tests_summary.csv`.
 
 ### 6.4 Perceived barriers (RQ1)
 
-No professional experience 13/17 (76%), insufficient technical skills 11 (65%), no portfolio/projects 10 (59%), insufficient communication skills 6, few suitable vacancies 6, no employer response 4, language barrier 2. Median perceived difficulty is 4 of 5.
+No professional experience 67/101 (66%), insufficient technical skills 55 (54%), no portfolio/projects 35 (35%), no employer response 25 (25%), few suitable vacancies 21 (21%), insufficient communication skills 10 (10%), other 3, language barrier 2. Median perceived difficulty is 4 of 5 (mean 3.9; 68% rate it 4 or 5).
 
 ### 6.5 Figures
 
@@ -116,11 +119,11 @@ Figures are produced by `src/visualize.py` (PNG 300 DPI and vector PDF): `report
 
 ### 6.6 Data quality
 
-0 missing values, 0 negative counts, 0 records with invitations > applications or offers > invitations. Flags: 6 respondents with zero applications (rate undefined), 3 respondents selected more than the requested 3 barriers, 1 respondent who reports not searching but 2 applications. Flagged records were retained.
+0 missing values, 0 negative counts, 0 records with invitations > applications or offers > invitations. Flags: 12 respondents with zero applications (rate undefined), 7 respondents selected more than the requested 3 barriers, 8 respondents who report not searching but have sent applications. Flagged records were retained.
 
 ### 6.7 Interpretation
 
-Results suggest, but do not demonstrate, a positive association of internship experience and technical skills with interview outcomes. The design can detect only very large effects (exact p < 0.05 requires |delta| >= 0.79 for 7 vs 4), so non-significance is not evidence of no effect.
+Respondents with internship experience report higher interview and offer rates and are far more often working in IT, and respondents without professional experience rate the search as harder. These are observational associations: students with internships may differ in skills, motivation or number of applications, and the internship may itself be the current job. Technical skills show no clear association with the interview rate but do with the offer rate (exploratory). With 49 vs 40 applicants the design can detect moderate effects (roughly |delta| >= 0.24 at alpha = 0.05, ignoring ties), but the sample remains a convenience sample and the results cannot be generalized.
 
 ## 7. Domain Model
 
@@ -190,7 +193,7 @@ python -m pip install -r requirements.txt
 Run the pipeline in this order:
 
 ```bash
-python src/prepare_survey.py        # data/raw -> data/survey (needs the raw export)
+python src/prepare_survey.py        # data/raw -> data/survey (needs the raw export; keeps S01-S17, appends the rest)
 python src/process_data.py          # data/survey -> data/processed
 python src/statistical_analysis.py  # statistics and data-quality summaries -> results/
 python src/benchmark.py             # internship comparison -> results/analysis_summary.json
@@ -210,12 +213,12 @@ Compile the paper (Overleaf or `cd paper && latexmk -pdf main.tex`). The current
 
 The main limitations are:
 
-- Small convenience sample (n = 17; 11 applicants), likely affected by self-selection; no generalization.
-- Observational design: no causal claims, no confounder adjustment.
+- Convenience sample (n = 101; 89 applicants), likely affected by self-selection; no generalization.
+- Observational design: no causal claims, no confounder adjustment (study stage, track and number of applications are not controlled).
 - Self-reported single-item measures; "internship" and "working in IT" overlap.
-- Low statistical power; Wilson intervals ignore clustering within students.
+- Wilson intervals ignore clustering within students; the exploratory tests are unadjusted for multiple comparisons.
 
-Next steps: collect a larger, multi-institution sample and run a pre-registered, adjusted analysis.
+Next steps: collect a multi-institution sample with a documented sampling frame and run a pre-registered analysis with count regression adjusted for confounders.
 
 ## License
 

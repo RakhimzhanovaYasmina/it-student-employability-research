@@ -339,7 +339,7 @@ def plot_paper_figure(data):
     """Three-panel full-width figure for the IEEE paper (vector PDF).
 
     (a) interview rate by internship status, (b) interview rate against
-    technical-skill rating, (c) perceived barriers (share of 17 respondents).
+    technical-skill rating, (c) perceived barriers (share of all respondents).
     Groups differ by marker/hatch as well as colour for black-and-white print.
     """
     rng = np.random.default_rng(RANDOM_SEED)
@@ -369,7 +369,7 @@ def plot_paper_figure(data):
     ax.set_xticks([1, 2])
     ax.set_xticklabels([f"No intern.\n(n={ns[0]})", f"Internship\n(n={ns[1]})"])
     ax.set_xlim(0.4, 2.6)
-    ax.set_ylim(-4, 85)
+    ax.set_ylim(-4, 112)
     ax.set_ylabel("Interview invitation rate (%)")
     ax.set_title("(a) Internship status", fontsize=7)
     ax.grid(axis="y", linestyle="--", alpha=0.35)
@@ -388,11 +388,12 @@ def plot_paper_figure(data):
                    label=style["label"])
     ax.set_xticks([1, 2, 3, 4, 5])
     ax.set_xlim(0.6, 5.4)
-    ax.set_ylim(-4, 85)
+    ax.set_ylim(-4, 126)
+    ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.set_xlabel("Self-rated technical skills (1\u20135)")
     ax.set_title("(b) Technical skills", fontsize=7)
     ax.grid(linestyle="--", alpha=0.35)
-    ax.legend(loc="upper left", frameon=True, handletextpad=0.2,
+    ax.legend(loc="upper center", ncol=2, frameon=True, handletextpad=0.2,
               borderpad=0.3)
 
     # (c) barriers
@@ -413,7 +414,7 @@ def plot_paper_figure(data):
     }
     ax.set_yticklabels([short.get(b, b) for b in barriers["barrier"]])
     ax.set_xlim(0, 100)
-    ax.set_xlabel("Respondents citing barrier (%, n = 17)")
+    ax.set_xlabel(f"Respondents citing barrier (%, n = {len(students)})")
     ax.set_title("(c) Perceived barriers", fontsize=7)
     ax.grid(axis="x", linestyle="--", alpha=0.35)
 

@@ -12,9 +12,9 @@
 
 **Research approach:** Quantitative, cross-sectional, exploratory survey research.
 
-The study uses an anonymous Google Forms survey completed by 17 IT students. The sample is a non-probability convenience sample. The analysis examines students' perceived barriers to entering the IT labour market and descriptive associations between practical experience, self-rated skills, and early job-search outcomes.
+The study uses an anonymous Google Forms survey completed by 101 IT students. The sample is a non-probability convenience sample. The analysis examines students' perceived barriers to entering the IT labour market and descriptive associations between practical experience, self-rated skills, and early job-search outcomes.
 
-The results are exploratory. The observational design and small sample do not support causal conclusions or broad generalisation to the IT student population.
+The results are exploratory. The observational design and convenience sampling do not support causal conclusions or broad generalisation to the IT student population.
 
 ## 3. Research Questions and Hypotheses
 
@@ -52,7 +52,7 @@ Communication skills and other outcomes are also explored descriptively; they ar
 | RQ2 | Internship (yes/no); number of academic projects | Interview invitations, job offers, current IT employment | Applications, study year, IT track, skills; observational comparison only |
 | RQ3 | Self-rated technical skills (1–5); communication skills (1–5) | Interview-invitation rate; offer rate in exploratory analyses | Internship, projects, applications, study year, IT track |
 
-The dataset contains 17 respondent records. All 17 respondents consented and were retained. Six respondents had submitted no applications; therefore, the rate analyses use the 11 applicants, while perception analyses use all 17 respondents.
+The dataset contains 101 respondent records. All respondents consented and were retained. Twelve respondents had submitted no applications; therefore, the rate analyses use the 89 applicants, while perception analyses use all 101 respondents.
 
 ## 5. Metrics and Baseline
 
@@ -75,15 +75,15 @@ This rate is defined only for respondents with at least one application. Respond
 
 ### Observed sample and descriptive baseline
 
-- Total respondents: **17**.
-- Applicants: **11**; respondents with no applications: **6**.
-- Total applications: **65**.
-- Interview invitations: **20**; pooled interview-invitation rate: **30.8%**.
-- Job offers: **12**; pooled offer rate: **18.5%**.
-- Respondents currently working in IT: **5**.
-- Mean perceived job-search difficulty: **3.82/5**.
+- Total respondents: **101**.
+- Applicants: **89**; respondents with no applications: **12**.
+- Total applications: **1,214**.
+- Interview invitations: **385**; pooled interview-invitation rate: **31.7%**.
+- Job offers: **136**; pooled offer rate: **11.2%**.
+- Respondents currently working in IT: **47**.
+- Mean perceived job-search difficulty: **3.94/5**.
 
-The main RQ2 descriptive comparison is between applicants without internship experience (baseline: 4 applicants, 17 applications) and applicants with internship experience (7 applicants, 48 applications). Their pooled interview-invitation rates are 17.6% and 35.4%, respectively. This is an observational comparison and must not be interpreted as evidence that internships caused the difference.
+The main RQ2 descriptive comparison is between applicants without internship experience (baseline: 40 applicants, 527 applications) and applicants with internship experience (49 applicants, 687 applications). Their pooled interview-invitation rates are 23.7% and 37.9%, respectively. This is an observational comparison and must not be interpreted as evidence that internships caused the difference.
 
 ## 6. Statistical Analysis and Reproducibility
 
@@ -104,7 +104,7 @@ The empirical analysis uses:
 - Primary hypothesis tests in the Holm correction family: **3**.
 - Rank-based methods for ordinal ratings and small-sample comparisons.
 - Wilson confidence intervals for pooled proportions, interpreted descriptively because applications are clustered within students.
-- Exact permutation p-values for rank-based group comparisons, effect sizes (including Cliff's delta), and Spearman's rank correlation where appropriate.
+- Mann-Whitney p-values for rank-based group comparisons (exact permutation p-values for small groups, tie-corrected asymptotic p-values for large groups such as the present ones), effect sizes (including Cliff's delta), and Spearman's rank correlation where appropriate.
 - Holm adjustment for the three primary tests; exploratory tests are reported without that adjustment.
 
 Install the dependencies listed in `requirements.txt` with:
@@ -115,21 +115,21 @@ The repository includes a de-identified survey dataset at `data/survey/survey_cl
 
 ## 7. Main Findings and Hypothesis Outcomes
 
-The most frequently reported barriers were lack of professional experience (13 of 17 respondents; 76.5%), insufficient technical skills (11 of 17; 64.7%), and lack of a portfolio or projects (10 of 17; 58.8%).
+The most frequently reported barriers were lack of professional experience (67 of 101 respondents; 66.3%), insufficient technical skills (55 of 101; 54.5%), and lack of a portfolio or projects (35 of 101; 34.7%).
 
-For the internship comparison, the pooled interview-invitation rate was higher among applicants with internship experience (35.4%) than among those without it (17.6%). The estimated group difference was not statistically significant after the study's testing procedure. Self-rated technical skills had a moderate positive Spearman association with interview-invitation rate, but this result was also not statistically significant after Holm correction.
+For the internship comparison, the pooled interview-invitation rate was higher among applicants with internship experience (37.9%) than among those without it (23.7%); the mean difference of 26.9 percentage points (bootstrap 95% CI 16.0 to 38.0) was statistically significant after Holm correction (adjusted p < 0.001, Cliff's delta = 0.58). Respondents without professional experience rated the difficulty of finding a first job higher than those with experience (Cliff's delta = 0.32, adjusted p = 0.006). Self-rated technical skills were not significantly associated with the interview-invitation rate (Spearman rho = 0.12, adjusted p = 0.265).
 
-None of the three pre-specified hypotheses was statistically supported in this sample after Holm correction (all adjusted p-values exceeded 0.05). This does not demonstrate that the relationships are absent; the small sample provides limited statistical power and estimates are imprecise.
+Hypotheses H1 and H2 were therefore supported and H3 was not supported after Holm correction. These are observational associations in a convenience sample and do not demonstrate causal effects.
 
 ## 8. Limitations
 
-1. The sample is small (17 respondents; 11 applicants) and was recruited through convenience channels.
+1. The sample (101 respondents; 89 applicants) was recruited through convenience channels.
 2. The sample is not representative of all IT students; results should not be generalised to the wider population.
 3. The study is observational and cross-sectional; associations cannot establish causation.
 4. Skills and perceived difficulty are self-reported single-item measures and may be affected by self-assessment bias.
 5. Internship experience and current IT employment may overlap, complicating interpretation of employment status.
 6. Wilson intervals for pooled application-level rates treat applications as independent and do not account for multiple applications from the same student.
-7. Six respondents had no applications, so their interview and offer rates are undefined and excluded from rate analyses.
+7. Twelve respondents had no applications, so their interview and offer rates are undefined and excluded from rate analyses.
 8. Three respondents selected more than the requested maximum number of barriers, and one respondent reported not yet searching while also reporting two applications; these inconsistencies were retained and flagged.
 9. Potential confounding variables were not jointly adjusted for in the primary analysis.
 

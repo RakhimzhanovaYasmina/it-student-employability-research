@@ -1,8 +1,10 @@
 """Exploratory inferential analysis of the survey (RQ1-RQ3).
 
-All tests are rank-based or exact because n is tiny (17 respondents, 11 of
-whom sent at least one application). Primary tests (one per hypothesis) are
+All tests are rank-based or exact. Primary tests (one per hypothesis) are
 Holm-adjusted; every other test is exploratory and reported unadjusted.
+Mann-Whitney p-values are exact (full permutation enumeration with mid-ranks)
+while the number of group assignments is small; for larger samples the
+tie-corrected asymptotic p-value of scipy is used instead.
 
 Outputs (results/):
     tests_summary.csv          all tests with effect sizes and p-values
@@ -13,7 +15,7 @@ Outputs (results/):
 
 import json
 from itertools import combinations
-from math import sqrt
+from math import comb, sqrt
 from pathlib import Path
 
 import numpy as np
@@ -27,6 +29,9 @@ OUTPUT_DIR = PROJECT_ROOT / "results"
 RANDOM_SEED = 42
 BOOTSTRAP_ITERATIONS = 5000
 ALPHA = 0.05
+
+# Largest number of group assignments that is enumerated exactly.
+MAX_EXACT_PERMUTATIONS = 300_000
 
 
 def load_students() -> pd.DataFrame:
@@ -53,13 +58,25 @@ def cliffs_delta(x, y) -> float:
     return float((greater - less) / (len(x) * len(y)))
 
 
-def exact_mann_whitney(x, y):
-    """Mann-Whitney U with an exact two-sided permutation p-value.
+def mann_whitney(x, y):
+    """Mann-Whitney U with a two-sided p-value.
 
-    Mid-ranks handle ties; the null distribution is enumerated over all
-    C(n1+n2, n1) group assignments, so the p-value is exact for tied data.
+    Returns (U, p, method). While C(n1+n2, n1) is small, the null
+    distribution is enumerated over all group assignments with mid-ranks, so
+    the p-value is exact for tied data. For larger samples the tie-corrected
+    asymptotic p-value of scipy.stats.mannwhitneyu is used.
     """
     x, y = np.asarray(x, float), np.asarray(y, float)
+    if comb(len(x) + len(y), len(x)) > MAX_EXACT_PERMUTATIONS:
+        res = stats.mannwhitneyu(x, y, alternative="two-sided",
+                                 method="asymptotic")
+        return float(res.statistic), float(res.pvalue), "asymptotic"
+    u, p = _exact_mann_whitney(x, y)
+    return u, p, "exact"
+
+
+def _exact_mann_whitney(x, y):
+    """Exact two-sided permutation Mann-Whitney test (mid-ranks)."""
     pooled = np.concatenate([x, y])
     ranks = stats.rankdata(pooled)
     n1 = len(x)
@@ -145,27 +162,27 @@ def main() -> None:
 
     tests = []
 
-    # ---- RQ1 / H1: professional experience vs perceived difficulty (n = 17)
+    # ---- RQ1 / H1: professional experience vs perceived difficulty (all respondents)
     with_exp = students.loc[students["professional_experience"] == "yes", "perceived_difficulty"]
     no_exp = students.loc[students["professional_experience"] == "no", "perceived_difficulty"]
-    u, p = exact_mann_whitney(no_exp, with_exp)
+    u, p, method = mann_whitney(no_exp, with_exp)
     tests.append({
         "id": "H1", "family": "primary", "rq": "RQ1",
-        "test": "Mann-Whitney U (exact), difficulty: no experience vs experience",
+        "test": f"Mann-Whitney U ({method}), difficulty: no experience vs experience",
         "n": len(students), "statistic": u, "p_raw": p,
         "effect_name": "Cliff's delta", "effect": cliffs_delta(no_exp, with_exp),
         "median_a": float(no_exp.median()), "median_b": float(with_exp.median()),
         "n_a": len(no_exp), "n_b": len(with_exp),
     })
 
-    # ---- RQ2 / H2: internship vs interview invitation rate (n = 11)
+    # ---- RQ2 / H2: internship vs interview invitation rate (applicants only)
     yes = applicants.loc[applicants["internship"] == "yes", "interview_invitation_rate"]
     no = applicants.loc[applicants["internship"] == "no", "interview_invitation_rate"]
-    u, p = exact_mann_whitney(yes, no)
+    u, p, method = mann_whitney(yes, no)
     diff_lo, diff_hi = bootstrap_diff_ci(yes, no, rng)
     tests.append({
         "id": "H2", "family": "primary", "rq": "RQ2",
-        "test": "Mann-Whitney U (exact), interview rate: internship vs none",
+        "test": f"Mann-Whitney U ({method}), interview rate: internship vs none",
         "n": len(applicants), "statistic": u, "p_raw": p,
         "effect_name": "Cliff's delta", "effect": cliffs_delta(yes, no),
         "median_a": float(yes.median()), "median_b": float(no.median()),
@@ -174,7 +191,7 @@ def main() -> None:
         "mean_diff_ci_lo": diff_lo, "mean_diff_ci_hi": diff_hi,
     })
 
-    # ---- RQ3 / H3: technical skills vs interview rate (n = 11)
+    # ---- RQ3 / H3: technical skills vs interview rate (applicants only)
     rho, p = stats.spearmanr(applicants["technical_skills"], applicants["interview_invitation_rate"])
     tests.append({
         "id": "H3", "family": "primary", "rq": "RQ3",
@@ -202,13 +219,13 @@ def main() -> None:
     spearman("E3", "technical_skills", "job_offer_rate_per_application", "RQ3", applicants)
     spearman("E4", "academic_projects", "job_offer_rate_per_application", "RQ2", applicants)
 
-    u, p = exact_mann_whitney(
+    u, p, method = mann_whitney(
         applicants.loc[applicants["internship"] == "yes", "job_offer_rate_per_application"],
         applicants.loc[applicants["internship"] == "no", "job_offer_rate_per_application"],
     )
     tests.append({
         "id": "E5", "family": "exploratory", "rq": "RQ2",
-        "test": "Mann-Whitney U (exact), offer rate: internship vs none",
+        "test": f"Mann-Whitney U ({method}), offer rate: internship vs none",
         "n": len(applicants), "statistic": u, "p_raw": p,
         "effect_name": "Cliff's delta",
         "effect": cliffs_delta(

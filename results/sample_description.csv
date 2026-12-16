@@ -1,19 +1,24 @@
 variable,category,n
-respondents,all,17
-study_year,3.0,11
-study_year,4.0,5
-study_year,2.0,1
-track,Other IT,6
-track,Cybersecurity,6
-track,Data / AI,3
-track,Networks and infrastructure,1
-track,Software development,1
-professional_experience,no,10
-professional_experience,yes,7
-internship,no,10
-internship,yes,7
-working_in_it,no_searching,7
-working_in_it,no_not_searching,5
-working_in_it,yes_part_time_or_internship,5
-with_applications,>0,11
-zero_applications,=0,6
+respondents,all,101
+study_year,3,40
+study_year,4,26
+study_year,2,14
+study_year,master,8
+study_year,graduate,7
+study_year,1,6
+track,Other IT,29
+track,Cybersecurity,26
+track,Software development,20
+track,Data / AI,18
+track,Networks and infrastructure,7
+track,QA / Testing,1
+professional_experience,yes,52
+professional_experience,no,49
+internship,no,52
+internship,yes,49
+working_in_it,yes_part_time_or_internship,41
+working_in_it,no_searching,37
+working_in_it,no_not_searching,17
+working_in_it,yes_full_time,6
+with_applications,>0,89
+zero_applications,=0,12
