@@ -29,7 +29,7 @@
 
 \begin{document}
 
-\title{Perceived Barriers and Early Job-Search Outcomes of IT Students Without Professional Experience: An Exploratory Survey}
+\title{IT Students' Perceived Employment Barriers and Early Job-Search Outcomes: An Exploratory Survey}
 
 \author{\IEEEauthorblockN{Yasmina Rakhimzhanova and Anel Utebayeva}
 \IEEEauthorblockA{\textit{Student research project}\\
@@ -38,7 +38,7 @@ Code and de-identified data: \url{github.com/RakhimzhanovaYasmina/it-student-emp
 \maketitle
 
 \begin{abstract}
-Entering the IT labour market without professional experience is widely perceived as difficult, yet little is known about which attributes of students are associated with their first job-search outcomes. This paper presents an exploratory, fully reproducible analysis of an anonymous Google Forms survey of 101 IT students, 89 of whom had applied for at least one position. Three research questions address perceived barriers (RQ1), practical experience (RQ2), and technical and communication skills (RQ3). We compute per-student interview-invitation and offer rates, pooled rates with Wilson intervals, bootstrap confidence intervals, rank-based tests with Holm correction, and effect sizes. Respondents most often named missing professional experience (66\%), insufficient technical skills (54\%), and the lack of a portfolio (35\%) as barriers. Students with internship experience reported a higher pooled interview-invitation rate than those without (37.9\% vs.\ 23.7\%; Cliff's $\delta=0.58$, Holm-adjusted $p<0.001$), and students without professional experience rated the search as harder (Holm-adjusted $p=0.006$), whereas self-rated technical skills were not significantly associated with the interview rate ($\rho=0.12$, $p=0.265$). The associations are observational and come from a convenience sample, so they should not be read as causal effects.
+IT students report barriers to entering the labor market, but the relationship between these perceptions and early job-search outcomes is not well characterized. We analyze an anonymous survey of 101 IT students, 89 of whom reported at least one job application. The study examines perceived barriers (RQ1), internships and projects (RQ2), and self-rated skills (RQ3). The most frequently reported barriers (multi-select, up to three requested) were lack of professional experience (66.3\%), insufficient technical skills (54.5\%), and lack of a portfolio or projects (34.7\%). Among applicants, the pooled interview-invitation rate was 37.8\% for students with internship experience and 23.7\% for those without; the student-level comparison was also positive (Cliff's $\delta=0.58$, Holm-adjusted $p<0.001$). Students without professional experience reported greater perceived difficulty (Holm-adjusted $p=0.006$), while self-rated technical skills were not significantly associated with interview-invitation rates ($\rho=0.12$, $p=0.265$). Student-level bootstrap intervals and sensitivity checks are reported. The convenience-sample, observational results describe associations and do not establish causal effects.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -47,112 +47,85 @@ graduate employability, IT education, internships, survey research, exploratory 
 
 \section{Introduction}
 
-Graduate employability in computing is usually discussed as a gap between academic preparation and industry expectations. Interviews with hiring managers report that missing project experience and weak problem solving most often prevent graduates from being hired \cite{radermacher2014}, a meta-analysis of 35 studies finds persistent gaps in testing, design, and configuration management, and a literature review of entry-level IT positions points the same way \cite{ngoye2021}. Employers also ask for non-technical skills explicitly: 82\% of 530 job adverts analysed in one national market mention soft skills \cite{galster2022}, an entry-level hiring case study ranks professional skills and personality traits highest \cite{stamm2023}, and an international working group reports that communication and teamwork need more scaffolded instruction \cite{garcia2025}. Recruiters, in turn, report screening r\'esum\'es by experience, grade point average, and projects \cite{stepanova2021}.
+Graduate employability in computing is usually discussed as a gap between academic preparation and industry expectations. Interviews with hiring managers report that missing project experience and weak problem solving most often prevent graduates from being hired \cite{radermacher2014}, and a literature review of entry-level IT positions points the same way \cite{ngoye2021}. Employers also ask for non-technical skills explicitly: 82\% of 530 job adverts analyzed in one national market mention soft skills \cite{galster2022}, an entry-level hiring case study ranks professional skills and personality traits highest \cite{stamm2023}, and an international working group reports that communication and teamwork need more scaffolded instruction \cite{garcia2025}. Recruiters, in turn, report screening r\'esum\'es by experience, grade point average, and projects \cite{stepanova2021}.
 
-Practical experience is a recurring candidate remedy. Students in work-integrated learning report developing employability-relevant skills \cite{agwaEjon2017}, software engineering apprentices name communication as the skill they developed most \cite{barr2022}, and a r\'esum\'e-audit experiment finds that internship experience raises the interview rate of fictitious applicants. Portfolios \cite{tasji2023}, preparation for technical interviews \cite{bell2025}, and peer and community support \cite{lunn2024} are further factors described in job-search studies. Data-mining and machine-learning models predict employability from academic and demographic features \cite{mishra2016,singh2023,alheadary2023}, but they rarely observe the student's own application funnel. Most evidence, moreover, comes from employer-side designs, other disciplines, or aggregated predictors; the funnel of applications, interview invitations, and offers of IT students is rarely quantified, and student surveys are seldom analysed with methods that report effect sizes and uncertainty.
+Practical experience is a recurring candidate remedy. Engineering students in work-integrated learning report developing employability-relevant skills \cite{agwaEjon2017}, and software engineering apprentices name communication as the skill they developed most \cite{barr2022}. Portfolios \cite{tasji2023}, preparation for technical interviews \cite{bell2025}, and peer and community support \cite{lunn2024} are further factors described in job-search studies. Data-mining and machine-learning models predict employability from academic and demographic features \cite{mishra2016,singh2023,alheadary2023}, but they rarely observe the student's own application funnel. Most of the evidence we found comes from employer-side designs, other disciplines, or aggregated predictors; the funnel of applications, interview invitations, and offers of IT students is rarely quantified, and student surveys are seldom analyzed with methods that report effect sizes and uncertainty.
 
-\textbf{Gap.} To our knowledge, there is little transparent, reproducible evidence that links IT students' practical experience and self-rated skills to per-application outcomes, together with the barriers students themselves perceive. We address this with a survey and a transparent pipeline that reports effect sizes and intervals. We pose three research questions:
+\textbf{Gap.} To our knowledge (based on the sources above, not a systematic search), few studies link IT students' practical experience and self-rated skills to per-application outcomes together with the barriers students themselves perceive. We address this with a survey and a transparent pipeline that reports effect sizes and intervals. We pose three research questions:
 \textbf{RQ1:} which factors do students perceive as hindering a first IT job, and is lack of professional experience associated with higher perceived difficulty?
 \textbf{RQ2:} how are academic projects and internships associated with interview invitations, offers, and current IT employment?
 \textbf{RQ3:} how are self-rated technical and communication skills associated with these outcomes?
 
 \textbf{Contributions.}
 \begin{itemize}
- \item A survey instrument and a de-identified dataset ($n=101$) describing the first job-search funnel of IT students (Section~\ref{sec:data}).
- \item A formal specification of outcome metrics and small-sample statistics, i.e.\ rank tests, Wilson and bootstrap intervals, Holm correction (Section~\ref{sec:formal}, Eqs.~\eqref{eq:rate}, \eqref{eq:wilson}, \eqref{eq:cliff}, \eqref{eq:holm}).
- \item An open, seeded pipeline from the raw form export to figures and tables (Fig.~\ref{fig:arch}, Table~\ref{tab:params}).
- \item An empirical answer to RQ1--RQ3, hedged for its observational design, with a baseline comparison (Table~\ref{tab:results}, Fig.~\ref{fig:results}) and an explicit account of validity threats.
+ \item A de-identified, 101-respondent survey dataset and documented variable definitions (Section~\ref{sec:data}).
+ \item A formal specification of outcome metrics and small-sample statistics, i.e.\ rank tests, Wilson and student-level bootstrap intervals, Holm correction (Section~\ref{sec:formal}).
+ \item A public analysis pipeline, dependency file, and generated outputs; the raw form export and the questionnaire are not released (Section~\ref{sec:pipeline}).
+ \item An empirical answer to RQ1--RQ3, hedged for its observational design, with a comparison of internship and no-internship students (Table~\ref{tab:results}, Fig.~\ref{fig:results}) and an explicit account of validity threats.
 \end{itemize}
-
-The rest of the paper is organised as follows. Section~\ref{sec:method} describes the data, methods, and pipeline (Section~\ref{sec:pipeline}), Section~\ref{sec:results} reports and discusses results, and Section~\ref{sec:conclusion} states limitations, conclusions, and future work.
 
 \section{Methodology}
 \label{sec:method}
 
 \subsection{Data and instrument}
 \label{sec:data}
-We collected data with an anonymous Google Form containing a consent item, study year and track, professional experience (yes/no), the number of projects, internship (yes/no), self-rated technical and communication skills (1--5), the numbers of applications, interview invitations and offers, current IT employment, perceived difficulty (1--5), and a multi-select list of barriers (up to three requested). The link was distributed through convenience channels, so the sample is non-probabilistic and subject to selection bias. Timestamps are removed, and identifiers are replaced by codes S01--S101. Variables, scales, and analysis parameters are summarised in Table~\ref{tab:params}. Respondents with no applications remain in the file, but their outcome rates are undefined and are excluded from rate statistics rather than set to zero, which would conflate ``not searching'' with ``searching without success''.
-
-\begin{table}[t]
-\centering
-\caption{Variables and analysis parameters}
-\label{tab:params}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Symbol / setting & Meaning & Scale or value \\
-\midrule
-$a_i,\ v_i,\ o_i$ & applications, invitations, offers & counts \\
-$e_i,\ t_i$ & professional experience, internship & $\{0,1\}$ \\
-$s_i^{\mathrm{tech}},\ s_i^{\mathrm{com}}$ & self-rated skills & $1,\dots,5$ \\
-$d_i$ & perceived difficulty & $1,\dots,5$ \\
-$B$ & bootstrap resamples & 5000 \\
-Seed & random generator & 42 \\
-$\alpha$ & significance level & 0.05 \\
-$m$ & primary tests (Holm family) & 3 \\
-\bottomrule
-\end{tabular}
-\end{table}
+We collected data with an anonymous Google Form containing a consent item, study year and track, professional experience (yes/no), the number of projects, internship (yes/no), self-rated technical and communication skills (1--5), the numbers of applications, interview invitations and offers, current IT employment, perceived difficulty (1--5), and a multi-select list of barriers (up to three requested). The link was distributed through convenience channels, so the sample is non-probabilistic and subject to selection bias. The recruitment dates and a fixed recall window for application counts were not recorded. Identifiers are replaced by codes S01--S101 and timestamps are removed. Outcome rates are undefined for respondents with no applications; they stay in the file but are excluded from rate statistics rather than set to zero, which would conflate ``not searching'' with ``searching without success''. Variables are the symbols $a_i,v_i,o_i$ (applications, invitations, offers), $e_i,t_i\in\{0,1\}$ (professional experience, internship), $s^{\mathrm{tech}}_i,s^{\mathrm{com}}_i$ and $d_i$ (self-rated skills and perceived difficulty, 1--5). All bootstraps use $B=5000$ resamples, seed 42, and $\alpha=0.05$.
 
 \subsection{Problem formulation}
 \label{sec:formal}
-Let $i=1,\dots,N$ index respondents and $\mathcal{A}=\{i:a_i>0\}$ the applicants. The outcome rates are undefined for $a_i=0$ and are therefore computed on $\mathcal{A}$ only:
+Let $i=1,\dots,N$ index respondents and $\mathcal{A}=\{i:a_i>0\}$ the applicants. Outcome rates are computed on $\mathcal{A}$ only:
 \begin{equation}
 r_i=\frac{v_i}{a_i},\qquad q_i=\frac{o_i}{a_i},\qquad i\in\mathcal{A}.
 \label{eq:rate}
 \end{equation}
-For a group $G\subseteq\mathcal{A}$, the pooled rate and its Wilson interval with $z=1.96$ are
+For a group $G\subseteq\mathcal{A}$ the pooled rate is
 \begin{equation}
-R_G=\frac{\sum_{i\in G}v_i}{\sum_{i\in G}a_i},\quad
-\frac{\hat p+\frac{z^2}{2n}\pm z\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{z^2}{4n^2}}}{1+\frac{z^2}{n}},
+\hat p_G=\frac{\sum_{i\in G}v_i}{\sum_{i\in G}a_i},\qquad n_G=\sum_{i\in G}a_i,
+\label{eq:pooled}
+\end{equation}
+with the Wilson interval ($z=1.96$)
+\begin{equation}
+\frac{\hat p_G+\frac{z^2}{2n_G}\ \pm\ z\sqrt{\frac{\hat p_G(1-\hat p_G)}{n_G}+\frac{z^2}{4n_G^2}}}{1+\frac{z^2}{n_G}}.
 \label{eq:wilson}
 \end{equation}
-with $\hat p=R_G$ and $n=\sum_{i\in G}a_i$. Wilson intervals treat applications as independent and thus ignore clustering within students; we use them descriptively. The primary baseline contrast compares students with internship ($t_i=1$) against those without ($t_i=0$). The group difference in mean rates, $\Delta=\bar r_{t=1}-\bar r_{t=0}$, receives a percentile bootstrap interval. Group differences are tested with the Mann--Whitney statistic using an exact permutation $p$-value for small groups and the tie-corrected asymptotic $p$-value for large ones (mid-ranks handle ties) and summarised by Cliff's delta:
+Wilson intervals treat applications as independent and ignore clustering within students, so we report them descriptively and add cluster-bootstrap intervals that resample students. The primary contrast compares students with an internship ($t_i=1$, $n_1$ applicants) against those without ($t_i=0$, $n_0$ applicants). The difference in mean student rates, $\Delta=\bar r_{t=1}-\bar r_{t=0}$, receives a percentile bootstrap interval; the pooled rates and $\Delta$ are different estimands, and the rank tests below use the unweighted student-level rates $r_i$. Group differences are tested with two-sided Mann--Whitney tests; the implementation enumerates all group assignments with mid-ranks when there are at most 300\,000 of them and otherwise uses the tie-corrected asymptotic approximation. Cliff's delta, with $x$ and $y$ the observations of the two groups, summarizes the rank effect:
 \begin{equation}
 \delta=\frac{\#\{(x,y):x>y\}-\#\{(x,y):x<y\}}{n_1 n_0}.
 \label{eq:cliff}
 \end{equation}
-Monotone associations use Spearman's $\rho$; ordinal 1--5 ratings are analysed with rank methods because their interval scaling is debatable. The hypotheses mirror the research questions:
+Monotone associations use Spearman's $\rho$ with the two-sided asymptotic $p$-value from SciPy (standard handling of ties); ordinal 1--5 ratings are analyzed with rank methods because their interval scaling is debatable. All tests are two-sided despite directional hypotheses, to avoid choosing a tail after seeing the data. The hypotheses mirror the research questions:
 \begin{itemize}
  \item $H_1$ (RQ1): $d_i$ is higher for $e_i=0$ than for $e_i=1$.
  \item $H_2$ (RQ2): $r_i$ is higher for $t_i=1$ than for $t_i=0$.
  \item $H_3$ (RQ3): $r_i$ is positively associated with $s^{\mathrm{tech}}_i$.
 \end{itemize}
-The null hypotheses state no association. Because three tests are run, their $p$-values are adjusted by the Holm procedure,
+The null hypotheses state no association. The hypotheses were not formally pre-registered. The three $p$-values are adjusted by the Holm procedure,
 \begin{equation}
 \tilde p_{(k)}=\min\Bigl\{1,\ \max_{j\le k}\,(m-j+1)\,p_{(j)}\Bigr\},
 \label{eq:holm}
 \end{equation}
-where $p_{(1)}\le\dots\le p_{(m)}$ are the ordered raw $p$-values. All remaining tests are exploratory and reported unadjusted. We report effect sizes and intervals alongside $p$-values and avoid treating $p<0.05$ as a decision rule.
+with $m=3$ and $p_{(1)}\le\dots\le p_{(m)}$ the ordered raw $p$-values. All other tests are exploratory and unadjusted. Effect sizes are accompanied by 95\% bootstrap intervals that resample students; we avoid treating $p<0.05$ as a decision rule. Verbal labels for rank effects are conventional and descriptive only: $|\rho|<0.3$ weak, $0.3$--$0.5$ moderate.
 
-\textit{Sensitivity.} For the internship contrast ($n_1=49$, $n_0=40$) the two-sided $p$-value falls below 0.05 for $|\delta|\gtrsim 0.24$ (ignoring ties). The design can therefore detect moderate effects but not small ones, and a non-significant result must not be read as evidence of no effect.
+\textit{Sensitivity and sample size.} No a priori power calculation was possible because recruitment used convenience channels without a sampling frame, so the sample is exploratory. With the achieved sizes, a two-sided test reaches $p<0.05$ only for $|\delta|\gtrsim0.23$ ($H_1$), $|\delta|\gtrsim0.24$ ($H_2$), and $|\rho|\gtrsim0.21$ ($H_3$): moderate but not small effects can be detected. For $H_2$ we also excluded the eight applicants who selected ``not searching'' while reporting applications (49 vs.\ 32 applicants); the contrast keeps its direction ($\delta=0.56$, $p=2.3\times10^{-5}$). This does not address unmeasured confounding.
 
-\subsection{Ethics and data availability}
-Participation was voluntary and anonymous, with an explicit consent item; no name, e-mail, institution, or timestamp is retained, and the raw export is kept out of version control. Because some attribute combinations are rare, we report aggregates only.
-
-\subsection{Pipeline and reproducibility}
+\subsection{Ethics, data availability and reproducibility}
 \label{sec:pipeline}
-Fig.~\ref{fig:arch} shows the architecture. A preparation step translates the Russian-language export into an English schema and keeps consenting respondents only. A processing step validates counts (non-negative; $v_i\le a_i$; $o_i\le v_i$; ratings within 1--5) and computes Eq.~\eqref{eq:rate}. Separate modules produce descriptive statistics, the baseline and inferential tests, and figures. All random steps use the settings in Table~\ref{tab:params}, and the script order is fixed in the repository.
+Participation was voluntary and anonymous with an explicit consent item; no name, e-mail, institution, or timestamp is retained. The public repository contains a de-identified respondent-level file, Python scripts, a pinned requirements file, configuration, and generated results. The raw export (Russian-language, with timestamps) and the questionnaire are not released, so the workflow is reproducible from the de-identified file onward, not from the original export. Scripts run in a fixed order and every random step uses seed 42.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[node distance=3.5mm and 5mm]
- \node[dat] (form) {Google Form export (raw)};
- \node[blk, right=of form] (prep) {Prepare: de-identify, translate};
- \node[blk, right=of prep] (proc) {Process: validate, compute rates};
- \node[blk, below=5.5mm of prep] (inf) {Baseline and inferential tests};
- \node[blk, left=of inf] (desc) {Descriptive stats, bootstrap CI};
- \node[blk, right=of inf] (viz) {Figures and tables};
- \node[dat, below=4.5mm of inf] (out) {results/, paper/figures/, LaTeX paper};
- \draw[arr] (form) -- (prep);
- \draw[arr] (prep) -- (proc);
- \draw[arr] (proc.south) -- ++(0,-2.4mm) -| (viz.north);
- \draw[arr] (proc.south) -- ++(0,-2.4mm) -| (inf.north);
- \draw[arr] (proc.south) -- ++(0,-2.4mm) -| (desc.north);
- \draw[arr] (desc.south) |- (out.west);
- \draw[arr] (inf.south) -- (out.north);
- \draw[arr] (viz.south) |- (out.east);
+\begin{tikzpicture}[node distance=3mm and 4mm]
+ \node[blk, text width=16mm] (all) {101 respondents};
+ \node[blk, right=of all, text width=16mm] (app) {89 applicants};
+ \node[blk, right=of app, text width=16mm, fill=white] (non) {12 without applications};
+ \node[blk, below=4mm of app, xshift=-10mm, text width=20mm] (int) {49 internship\\(all applied)};
+ \node[blk, below=4mm of app, xshift=10mm, text width=20mm] (noi) {40 no internship\\(of 52)};
+ \draw[arr] (all) -- (app);
+ \draw[arr] (app.east) -- (non.west);
+ \draw[arr] (app.south) -- ++(0,-1.5mm) -| (int.north);
+ \draw[arr] (app.south) -- ++(0,-1.5mm) -| (noi.north);
 \end{tikzpicture}
-\caption{Architecture of the analysis pipeline. Dashed boxes are data stores, solid boxes are scripts; all random steps use seed 42.}
+\caption{Participant flow. All 12 respondents without applications belong to the no-internship group.}
 \label{fig:arch}
 \end{figure}
 
@@ -160,29 +133,40 @@ Fig.~\ref{fig:arch} shows the architecture. A preparation step translates the Ru
 \label{sec:results}
 
 \subsection{Experimental conditions and data quality}
-All 101 respondents consented; none was excluded. Respondents were mostly third-year (40) or fourth-year (26) students; further groups were second-year (14), master's (8), first-year (6) students, and graduates within one year of graduation (7). Tracks were other IT (29), cybersecurity (26), software development (20), data/AI (18), networks (7), and QA/testing (1). A total of 52 reported professional experience and 49 an internship (35 reported both); 47 currently work in IT. No record violated the count rules and no value was missing. Twelve respondents sent no applications, so their rates are undefined and they enter only the perception analyses ($N=101$), whereas rate analyses use the $|\mathcal{A}|=89$ applicants. Two minor inconsistencies (seven respondents chose more than three barriers; eight reported not searching yet had sent applications) were retained and flagged.
+All 101 respondents consented; none was excluded. Respondents were mostly third-year (40) or fourth-year (26) students, plus second-year (14), master's (8), first-year (6) students, and recent graduates (7). Tracks were other IT (29), cybersecurity (26), software development (20), data/AI (18), networks (7), and QA/testing (1). A total of 52 reported professional experience and 49 an internship (35 both); 47 currently work in IT. No count-rule violations or missing metric values were detected. Twelve respondents reported zero applications, so perception analyses use all 101 respondents and rate analyses the 89 applicants. Seven respondents selected more than the requested three barriers, and eight applicants simultaneously reported that they were not searching. These responses were retained because the survey did not establish a defensible correction rule. Excluding the seven over-limit responses leaves the same three leading barriers: lack of experience (60/94, 63.8\%), technical skills (48/94, 51.1\%), and portfolio/projects (28/94, 29.8\%).
 
-\subsection{Baseline comparison}
-Table~\ref{tab:results} compares applicants with internship experience against the baseline group without it; the corresponding distributions are shown in Fig.~\ref{fig:results}(a). Overall, applicants sent 1\,214 applications and received 385 invitations and 136 offers, i.e.\ a pooled interview rate of 31.7\% (Wilson 95\% CI 29.2--34.4) and an offer rate of 11.2\% (9.5--13.1).
+\subsection{Internship comparison}
+Table~\ref{tab:results} compares applicants with internship experience against those without; the distributions are shown in Fig.~\ref{fig:results}(a). Overall, applicants sent 1\,214 applications and received 385 invitations and 136 offers: a pooled interview-invitation rate of 31.7\% (Wilson 95\% CI 29.2--34.4; cluster bootstrap 27.8--35.7) and an offer rate of 11.2\% (9.5--13.1; cluster bootstrap 9.0--13.9).
 
 \begin{table}[t]
 \centering
-\caption{Internship group vs.\ baseline (no internship). Rates are percentages; intervals are Wilson 95\% CIs; IQR = interquartile range}
+\caption{Internship vs.\ no internship. Rates in \%; parentheses: Wilson 95\% CIs; cluster CIs resample students (5\,000 draws); IQR: interquartile range; pp: percentage points}
 \label{tab:results}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lcc@{}}
 \toprule
-Indicator & Baseline & Internship \\
+Indicator & No internship & Internship \\
 \midrule
 Applicants / applications & 40 / 527 & 49 / 687 \\
-Pooled interview rate & 23.7 (20.3--27.5) & 37.9 (34.3--41.5) \\
+Apps per applicant (min/med/max) & 1 / 8 / 50 & 2 / 10 / 50 \\
+Pooled interview rate & 23.7 (20.3--27.5) & 37.8 (34.3--41.5) \\
+\quad cluster CI & 17.4--29.4 & 33.3--43.2 \\
 Median student rate [IQR] & 22.8 [0.0--33.3] & 38.5 [28.6--66.7] \\
 Pooled offer rate & 3.6 (2.3--5.6) & 17.0 (14.4--20.0) \\
+\quad cluster CI & 2.1--5.2 & 13.7--21.1 \\
 Applicants with $\ge 1$ offer & 12 / 40 & 43 / 49 \\
-Working in IT now ($N{=}101$) & 8 / 52 & 39 / 49 \\
+\midrule
+Respondents ($N{=}101$) & 52 & 49 \\
+Working in IT now & 8 / 52 & 39 / 49 \\
+Study year 1--2 & 17 / 52 & 3 / 49 \\
+Professional experience & 17 / 52 & 35 / 49 \\
+Applied for $\ge1$ job & 40 / 52 & 49 / 49 \\
 \midrule
 Mean difference $\Delta$ [95\% CI] & \multicolumn{2}{c}{26.9 pp [16.0, 38.0]} \\
 $U$, $p$, $\delta$ (interview rate) & \multicolumn{2}{c}{1546, $<0.001$, 0.58} \\
-Fisher exact $p$ (working in IT) & \multicolumn{2}{c}{$<0.001$ (odds ratio 21.5)} \\
+Fisher $p$ (working in IT) & \multicolumn{2}{c}{$<0.001$ (odds ratio 21.5)} \\
+Fisher $p$ (applied $\ge1$ job) & \multicolumn{2}{c}{$<0.001$ ($p=0.00025$)} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -190,7 +174,7 @@ Fisher exact $p$ (working in IT) & \multicolumn{2}{c}{$<0.001$ (odds ratio 21.5)
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_results.pdf}
-\caption{Survey results. (a) Interview invitation rate by internship status (markers: students; diamonds: means with bootstrap 95\% CIs). (b) Interview rate against self-rated technical skills. (c) Share of all 101 respondents citing each barrier (counts at bar ends).}
+\caption{Survey results. (a) Interview invitation rate by internship status (markers: students; diamonds: means with bootstrap 95\% CIs). (b) Interview rate against self-rated technical skills. (c) Share of all 101 respondents citing each barrier (axis in percent; counts at bar ends).}
 \label{fig:results}
 \end{figure*}
 
@@ -199,46 +183,46 @@ Table~\ref{tab:tests} lists all tests: the three primary tests ($H_1$--$H_3$, Ho
 
 \begin{table}[t]
 \centering
-\caption{Hypothesis tests. $\delta$: Cliff's delta, $\rho$: Spearman's rank correlation, OR: odds ratio. Holm adjustment is applied to the primary tests only}
+\caption{Hypothesis tests ($n=101$ for $H_1$, $E_6$; $n=89$ applicants otherwise). $\delta$: Cliff's delta, $\rho$: Spearman's rank correlation, OR: odds ratio (CI: exact conditional). Intervals are 95\% bootstrap CIs resampling students. Holm adjustment is applied to the primary tests only}
 \label{tab:tests}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}llcrcc@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllcc@{}}
 \toprule
-ID & Contrast (outcome) & $n$ & Effect & $p$ & Holm $p$ \\
+ID & Contrast (outcome) & Effect [95\% CI] & $p$ & Holm $p$ \\
 \midrule
-$H_1$ & experience (difficulty) & 101 & $\delta=0.32$ & 0.003 & 0.006 \\
-$H_2$ & internship (interview rate) & 89 & $\delta=0.58$ & $<0.001$ & $<0.001$ \\
-$H_3$ & technical skills (interview) & 89 & $\rho=0.12$ & 0.265 & 0.265 \\
+$H_1$ & experience (difficulty) & $\delta=0.32$ [0.10, 0.51] & 0.003 & 0.006 \\
+$H_2$ & internship (interview) & $\delta=0.58$ [0.38, 0.75] & $<0.001$ & $<0.001$ \\
+$H_3$ & tech.\ skills (interview) & $\rho=0.12$ [$-0.11$, 0.34] & 0.265 & 0.265 \\
 \midrule
-$E_1$ & communication (interview) & 89 & $\rho=-0.11$ & 0.286 & --- \\
-$E_2$ & projects (interview) & 89 & $\rho=0.22$ & 0.038 & --- \\
-$E_3$ & technical skills (offer) & 89 & $\rho=0.41$ & $<0.001$ & --- \\
-$E_4$ & projects (offer) & 89 & $\rho=0.49$ & $<0.001$ & --- \\
-$E_5$ & internship (offer) & 89 & $\delta=0.76$ & $<0.001$ & --- \\
-$E_6$ & internship (working in IT) & 101 & OR$=21.5$ & $<0.001$ & --- \\
+$E_1$ & communic.\ (interview) & $\rho=-0.11$ [$-0.32$, 0.10] & 0.286 & --- \\
+$E_2$ & projects (interview) & $\rho=0.22$ [$-0.01$, 0.44] & 0.038 & --- \\
+$E_3$ & tech.\ skills (offer) & $\rho=0.41$ [0.20, 0.60] & $<0.001$ & --- \\
+$E_4$ & projects (offer) & $\rho=0.49$ [0.31, 0.64] & $<0.001$ & --- \\
+$E_5$ & internship (offer) & $\delta=0.76$ [0.61, 0.89] & $<0.001$ & --- \\
+$E_6$ & internship (IT work) & OR$=21.5$ [7.0, 68.5] & $<0.001$ & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \textit{RQ1.} Fig.~\ref{fig:results}(c) shows that missing professional experience (67 of 101), insufficient technical skills (55), and the lack of a portfolio or projects (35) were named most often, followed by missing employer responses (25) and few suitable vacancies (21); language and communication skills were rare. The top barriers resemble those that employers report for new graduates, notably missing project experience \cite{radermacher2014}, which suggests that students and employers perceive a similar gap, although our data cannot confirm that the perceived barriers are the actual causes of rejection. The median perceived difficulty was 4 on a five-point scale (mean 3.9; 68\% rated it 4 or 5). Respondents without experience rated the search as harder than those with it (both medians 4, but $\delta=0.32$, $p=0.003$, Holm-adjusted $p=0.006$), so $H_1$ is supported: the difficulty is perceived broadly, but more strongly by students without experience.
 
-\textit{RQ2.} Students with an internship reported a pooled interview rate of 37.9\% against 23.7\% in the baseline (Table~\ref{tab:results}) and a much higher pooled offer rate (17.0\% vs.\ 3.6\%), and 39 of 49 interns currently work in IT versus 8 of 52 others. The direction agrees with résumé-audit evidence, although that design differs from ours in sampling, outcome definition, and randomisation, so the magnitudes are not comparable. The bootstrap interval for $\Delta$ excludes zero and the adjusted $p$-value is below 0.001, so $H_2$ is supported. The employment contrast is partly circular, because an internship may itself be the current position, and the Wilson intervals ignore clustering within students. The number of projects was weakly associated with the interview rate ($\rho=0.22$, $p=0.038$, exploratory and unadjusted) and moderately with the offer rate ($\rho=0.49$, exploratory).
+\textit{RQ2.} Students with an internship reported a pooled interview rate of 37.8\% against 23.7\% without (Table~\ref{tab:results}) and a much higher pooled offer rate (17.0\% vs.\ 3.6\%), and 39 of 49 interns currently work in IT versus 8 of 52 others. The bootstrap interval for $\Delta$ (26.9 pp; 95\% CI 16.0--38.0) excludes zero and the Holm-adjusted $p$ is below 0.001. However, internship status is strongly associated with entering the applicant subset (all 49 interns applied versus 40 of 52 others; Fisher $p=0.00025$), and the two groups also differ in study year (17 of 52 non-interns but only 3 of 49 interns are in years 1--2) and in professional experience. The rate comparison is therefore conditional on applying and confounded by seniority, and it should not be interpreted as an internship effect. The employment contrast is partly circular because the response category for current IT work combines part-time work and internships. The number of projects was weakly associated with the interview rate ($\rho=0.22$, $p=0.038$) and moderately with the offer rate ($\rho=0.49$); these are exploratory and unadjusted, and the interval for the former just includes zero.
 
-\textit{RQ3.} Self-rated technical skills were not significantly associated with the interview rate ($\rho=0.12$, $n=89$, raw and Holm-adjusted $p=0.265$; Fig.~\ref{fig:results}(b)), so $H_3$ is not supported, and communication skills showed a weak negative, non-significant correlation ($\rho=-0.11$, $p=0.286$, exploratory). Dropping each applicant in turn leaves the signs unchanged (leave-one-out $\rho$ between 0.09 and 0.15 for technical and between $-0.15$ and $-0.09$ for communication skills). Technical skills were, however, moderately associated with the offer rate ($\rho=0.41$, exploratory), which suggests that skills may matter more at later stages of the funnel than at the screening stage. Self-assessments are also known to be biased.
+\textit{RQ3.} Self-rated technical skills were not significantly associated with the interview rate ($\rho=0.12$, $n=89$, Holm-adjusted $p=0.265$; Fig.~\ref{fig:results}(b)), so $H_3$ is not supported, and communication skills showed a weak negative, non-significant correlation ($\rho=-0.11$, $p=0.286$, exploratory). Dropping each applicant in turn leaves the signs unchanged (leave-one-out $\rho$ between 0.09 and 0.15 for technical and between $-0.15$ and $-0.09$ for communication skills). Technical skills were, however, moderately associated with the offer rate ($\rho=0.41$, exploratory), which suggests that skills may matter more at later stages of the funnel than at the screening stage. The negative communication-skill coefficient is small and its interval includes zero; it may reflect sampling variation, self-assessment error, or unmeasured differences and should not be read as a negative relationship.
 
-\textit{Practical implications.} Three of the most frequent barriers (experience, portfolio, technical skills) can partly be addressed by project courses and structured internships. The internship contrast is consistent with internships acting as an employer signal; this remains conjectural, since self-selection of stronger students cannot be ruled out.
+\textit{Practical implications (conjecture).} Project courses and structured internships could partly address the most frequent barriers, but our data cannot show this, since self-selection of stronger students cannot be ruled out.
 
 \section{Limitations and Conclusion}
 \label{sec:conclusion}
 
 \subsection{Threats to validity}
-\textit{Internal:} the design is observational; students with internships may also have higher skills, motivation, or more applications, and no confounder was adjusted for. \textit{Construct:} skills and difficulty are self-reported single items; ``internship'' and ``working in IT'' overlap; the barrier question allowed more than three answers in seven cases. \textit{External:} the sample is a convenience sample, probably dominated by third-year cybersecurity and ``other IT'' students from similar networks, so generalisation is unwarranted. \textit{Statistical conclusion:} with $N=101$ and $|\mathcal{A}|=89$, the design detects moderate but not small effects, non-significance is not evidence of no effect, exploratory tests are unadjusted, and Wilson intervals ignore within-student clustering.
+\textit{Internal:} the design is observational; internship groups differ in job-search participation (49/49 vs.\ 40/52 applied) and in study year and professional experience, and skills, motivation, and application intensity may also confound the comparison. No adjusted model was fitted. \textit{Construct:} skills and difficulty are self-reported single items; current IT work combines part-time work and internships; seven respondents selected more than three barriers. Counts are self-reported, lack a specified recall window, and do not identify job type, search duration, channel, or country, so recall error and right-censoring are possible. \textit{External:} the convenience sample is concentrated in third- and fourth-year students and cannot represent the wider IT student population. \textit{Statistical conclusion:} applications are clustered within respondents; Wilson intervals assume independence, and cluster-bootstrap intervals remain unstable with modest group sizes. There was no a priori power calculation, non-significant tests do not establish absence of association, and exploratory tests are unadjusted.
 
 \subsection{Conclusion and future work}
-Within our experimental setup, the research questions can be answered as follows. \textbf{RQ1:} perceived barriers centred on missing experience, technical skills, and portfolios, and difficulty was rated higher by students without experience ($H_1$ supported, Holm-adjusted $p=0.006$). \textbf{RQ2:} internship experience was associated with a higher interview rate, a higher offer rate, and current IT work ($H_2$ supported, Holm-adjusted $p<0.001$), and the number of projects was positively associated with the offer rate in exploratory tests. \textbf{RQ3:} technical skills were not significantly associated with the interview rate ($H_3$ not supported, $p=0.265$), but were moderately associated with the offer rate in an exploratory test; communication skills were not associated with either outcome. The contribution is a reproducible analysis with effect-size estimates; because the data are observational and come from a convenience sample, the associations are not confirmed causal effects.
+Within our experimental setup, the research questions can be answered as follows. \textbf{RQ1:} perceived barriers centered on missing experience, technical skills, and portfolios, and difficulty was rated higher by students without experience ($H_1$ supported, Holm-adjusted $p=0.006$). \textbf{RQ2:} internship experience was associated with a higher interview rate, a higher offer rate, and current IT work ($H_2$ supported, Holm-adjusted $p<0.001$), but the groups differ in selection into job search and study year; the number of projects was positively associated with the offer rate in exploratory tests. \textbf{RQ3:} technical skills were not significantly associated with the interview rate ($H_3$ not supported, $p=0.265$) but were moderately associated with the offer rate in an exploratory test; no statistically significant association was detected between communication skills and the interview-invitation rate. The contribution is a documented analysis pipeline with a released de-identified dataset and effect-size estimates; the associations are not confirmed causal effects.
 
-Future work should (i) recruit a larger, multi-institution sample with a pre-registered target size, (ii) model outcomes with count regression adjusted for applications, year, and track, (iii) validate self-rated skills against objective assessments, and (iv) follow students longitudinally to separate the effect of an internship from selection into it.
+Future work should (i) recruit a larger, multi-institution sample with a prospectively registered target size, (ii) model outcomes with count regression adjusted for applications, year, and track, (iii) validate self-rated skills against objective assessments, and (iv) follow students longitudinally to separate the effect of an internship from selection into it.
 
 \balance
 \bibliographystyle{IEEEtran}
